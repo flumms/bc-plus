@@ -77,13 +77,12 @@ export function EscapeHtml(text: string): string {
 
 /**
  * Formats a remote rejection reason for a notify message: ": <reason>" or a
- * bare ".". The notify sinks render innerHTML and remote strings are
- * attacker-controlled, so the reason is escaped and length-capped here -
- * every `*CommandResult` handler must go through this (or EscapeHtml) rather
- * than interpolating `content.reason` directly.
+ * bare ".". The reason is attacker-controlled, so it is length-capped here
+ * and escaped by the BCPNotifyPlayer sink - use that sink (or EscapeHtml)
+ * rather than interpolating `content.reason` into raw HTML.
  */
 export function SafeReasonSuffix(reason: unknown): string {
-    return typeof reason === "string" ? `: ${EscapeHtml(reason.slice(0, 200))}` : ".";
+    return typeof reason === "string" ? `: ${reason.slice(0, 200)}` : ".";
 }
 
 /** Displays text to the local player only, in BC+'s muted purple style. */
@@ -98,9 +97,14 @@ export function NotifyPlayer(content: string, timeout?: number): void {
     );
 }
 
-/** Displays text to the local player, marked as coming from BC+. */
+/**
+ * Displays plain text to the local player, marked as coming from BC+.
+ * The content is HTML-escaped here: NotifyPlayer renders innerHTML and most
+ * callers interpolate attacker-controlled strings (names, titles, reasons).
+ * Use NotifyPlayer or BCPNotifyLines directly for intentional markup.
+ */
 export function BCPNotifyPlayer(content: string, timeout?: number): void {
-    NotifyPlayer(`BC+: ${content}`, timeout);
+    NotifyPlayer(`BC+: ${EscapeHtml(content)}`, timeout);
 }
 
 /**

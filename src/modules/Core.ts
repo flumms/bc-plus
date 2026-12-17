@@ -7,7 +7,7 @@ import { InfoBeep } from "@/utils/BCUtils";
 import { BCPVersionCompare, parseBCPVersion } from "@/utils/Version";
 import { AnySetting } from "@/system/gui/Settings";
 import { modalConfirm } from "@/gui/Modal";
-import { BCPNotifyLines, BCPNotifyPlayer } from "@/utils/Messaging";
+import { BCPNotifyLines, BCPNotifyPlayer, EscapeHtml } from "@/utils/Messaging";
 import { getChatroomCharacter } from "@/utils/BCPlusCharacter";
 import { KnownMember, bindMemberCache, rememberCharacter } from "@/utils/MemberCache";
 import { drawPetRings, ringEntriesFromMirror } from "@/system/pet/PetHud";
@@ -534,19 +534,20 @@ export default class Core extends ModuleInstance {
 
     /** Notifies when a newer release than the running build is available. */
     private notifyIfOutdated(): void {
-        const latest = this.latestVersion !== null ? parseBCPVersion(this.latestVersion) : null;
+        const latestVersion = this.latestVersion;
+        const latest = latestVersion !== null ? parseBCPVersion(latestVersion) : null;
         const current = parseBCPVersion(BCPLUS_VERSION);
-        if (latest === null || current === null) {
+        if (latestVersion === null || latest === null || current === null) {
             return;
         }
         if (BCPVersionCompare(latest, current) > 0 && this.getSetting<boolean>("updateNotify")) {
             // Periodic re-checks announce each new version once per session
-            if (this.latestVersion === this.notifiedVersion) {
+            if (latestVersion === this.notifiedVersion) {
                 return;
             }
-            this.notifiedVersion = this.latestVersion;
+            this.notifiedVersion = latestVersion;
             this.queueChatNotice([
-                `&#128276; Update available - v${this.latestVersion} is out (you have v${BCPLUS_VERSION}).`,
+                `&#128276; Update available - v${EscapeHtml(latestVersion)} is out (you have v${BCPLUS_VERSION}).`,
                 "Reload the page to get the latest version.",
                 "To silence these: /bcp updates off",
             ]);

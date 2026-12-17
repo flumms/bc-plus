@@ -122,7 +122,7 @@ writeFileSync("dist/version.json", JSON.stringify({ version: pkg.version }) + "\
 const bookmarklet = "javascript:(()=>{if(window.BCPlus===undefined)"
     + "{var n=document.createElement('script');"
     + "n.setAttribute('crossorigin','anonymous');"
-    + "n.src='https://seles84.github.io/bc-plus/bcplus.js?_='+Date.now();"
+    + "n.src='https://flumms.github.io/bc-plus/bcplus.js?_='+Date.now();"
     + "n.onload=()=>n.remove();document.head.appendChild(n);}})();";
 
 // Landing page for GitHub Pages (the deploy serves dist/ as the site root)

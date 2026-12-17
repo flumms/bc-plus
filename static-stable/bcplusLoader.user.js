@@ -10,7 +10,7 @@
 // @include      /^https:\/\/(www\.)?bondage-asia\.com\/club\/R\d+(\/((index|\d+)\.html)?)?$/
 // @homepage     https://github.com/flumms/bc-plus#readme
 // @source       https://github.com/flumms/bc-plus
-// @downloadURL  https://seles84.github.io/bc-plus/bcplusLoader.user.js
+// @downloadURL  https://flumms.github.io/bc-plus/bcplusLoader.user.js
 // @run-at       document-end
 // @grant        none
 // ==/UserScript==

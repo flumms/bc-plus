@@ -10,10 +10,10 @@ An extension for the web game *Bondage Club*, providing additional features and 
 
 1. Install a userscript manager such as [Tampermonkey](https://www.tampermonkey.net/).
 2. Install the BC+ loader userscript:
-   - **Stable**: `https://seles84.github.io/bc-plus/bcplusLoader.user.js`
+   - **Stable**: `https://flumms.github.io/bc-plus/bcplusLoader.user.js`
 3. Open the club — BC+ loads automatically.
 
-Alternatively, BC+ can be launched per-session via a bookmark (no extension needed) — see the [install page](https://seles84.github.io/bc-plus/) for the bookmarklet.
+Alternatively, BC+ can be launched per-session via a bookmark (no extension needed) — see the [install page](https://flumms.github.io/bc-plus/) for the bookmarklet.
 
 ## Update checks & anonymous usage count
 

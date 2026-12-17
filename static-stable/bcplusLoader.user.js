@@ -22,7 +22,7 @@ setTimeout(
             const n = document.createElement("script");
             n.setAttribute("language", "JavaScript");
             n.setAttribute("crossorigin", "anonymous");
-            n.setAttribute("src", "https://seles84.github.io/bc-plus/bcplus.js?_=" + Date.now());
+            n.setAttribute("src", "https://flumms.github.io/bc-plus/bcplus.js?_=" + Date.now());
             n.onload = () => n.remove();
             document.head.appendChild(n);
         }

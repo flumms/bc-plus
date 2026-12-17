@@ -176,8 +176,8 @@ Runs standalone or in tandem with BCX.</p>
     <p>If dragging does not work, create a bookmark by hand and paste this as its address:</p>
     <p><code class="wrap">${bookmarklet}</code></p>
 </div>
-<p><a href="https://github.com/flumms/secretplease">Source on GitHub</a> &middot;
-<a href="https://github.com/flumms/secretplease/blob/main/CHANGE-LOG.md">Changelog</a></p>
+<p><a href="https://github.com/flumms/bc-plus">Source on GitHub</a> &middot;
+<a href="https://github.com/flumms/bc-plus/blob/main/CHANGE-LOG.md">Changelog</a></p>
 </body>
 </html>
 `);

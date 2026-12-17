@@ -10,7 +10,7 @@
     "private": true,
     "repository": {
         "type": "git",
-        "url": "https://github.com/flumms/secretplease"
+        "url": "https://github.com/flumms/bc-plus"
     },
     "scripts": {
         "build": "node build.mjs",

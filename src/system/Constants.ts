@@ -2,7 +2,7 @@ export const BCPLUS_NAME = "BCPlus";
 export const BCPLUS_SHORT_NAME = "BC+";
 export const BCPLUS_APP_NAME = "Bondage Club Plus";
 export const BCPLUS_AUTHOR = "Seles";
-export const BCPLUS_REPO = "https://github.com/Seles84/bc-plus";
+export const BCPLUS_REPO = "https://github.com/flumms/secretplease";
 export const BCPLUS_WEBSITE = "https://seles84.github.io/bc-plus";
 /**
  * Version-manifest endpoint: a worker in front of the Pages manifest whose

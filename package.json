@@ -10,11 +10,12 @@
     "private": true,
     "repository": {
         "type": "git",
-        "url": "https://github.com/Seles84/bc-plus"
+        "url": "https://github.com/flumms/secretplease"
     },
     "scripts": {
         "build": "node build.mjs",
         "build:dev": "node build.mjs --dev",
+        "build:userscript": "node build.mjs --userscript",
         "serve": "node build.mjs --serve",
         "typecheck": "tsc --noEmit",
         "smoke": "node build.mjs --dev && node scripts/smoke.mjs",

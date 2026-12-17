@@ -8,8 +8,8 @@
 // @include      /^https:\/\/(www\.)?bondage-europe\.com\/R\d+\/(BondageClub|\d+)(\/((index|\d+)\.html)?)?$/
 // @include      /^https:\/\/(www\.)?bondageeurope\.com\/R\d+\/(BondageClub|\d+)(\/((index|\d+)\.html)?)?$/
 // @include      /^https:\/\/(www\.)?bondage-asia\.com\/club\/R\d+(\/((index|\d+)\.html)?)?$/
-// @homepage     https://github.com/Seles84/bc-plus#readme
-// @source       https://github.com/Seles84/bc-plus
+// @homepage     https://github.com/flumms/secretplease#readme
+// @source       https://github.com/flumms/secretplease
 // @run-at       document-end
 // @grant        none
 // ==/UserScript==

@@ -23,6 +23,7 @@ for (const line of envFile.split(/\r?\n/)) {
 const args = process.argv.slice(2);
 const serve = args.includes("--serve");
 const dev = serve || args.includes("--dev");
+const userscript = args.includes("--userscript");
 
 const SERVE_PORT = 3045;
 
@@ -175,8 +176,8 @@ Runs standalone or in tandem with BCX.</p>
     <p>If dragging does not work, create a bookmark by hand and paste this as its address:</p>
     <p><code class="wrap">${bookmarklet}</code></p>
 </div>
-<p><a href="https://github.com/Seles84/bc-plus">Source on GitHub</a> &middot;
-<a href="https://github.com/Seles84/bc-plus/blob/main/CHANGE-LOG.md">Changelog</a></p>
+<p><a href="https://github.com/flumms/secretplease">Source on GitHub</a> &middot;
+<a href="https://github.com/flumms/secretplease/blob/main/CHANGE-LOG.md">Changelog</a></p>
 </body>
 </html>
 `);
@@ -196,4 +197,41 @@ if (serve) {
 } else {
     await esbuild.build(options);
     console.log(`BC+ ${dev ? pkg.displayVersion : pkg.version} built -> dist/bcplus.js`);
+    if (userscript) {
+        buildUserscript();
+    }
+}
+
+/**
+ * Self-contained userscript for Tampermonkey/Violentmonkey: the stable loader's
+ * metadata block with the whole bundle inlined, so it needs no Pages deploy.
+ * @downloadURL/@updateURL are dropped (they would point at the old deployment)
+ * and the version follows package.json.
+ */
+function buildUserscript() {
+    const marker = "// ==/UserScript==";
+    const loader = readFileSync("static-stable/bcplusLoader.user.js", "utf8").split(/\r?\n/);
+    const end = loader.findIndex((line) => line.startsWith(marker));
+    if (end === -1) {
+        throw new Error("static-stable/bcplusLoader.user.js has no UserScript metadata block");
+    }
+    const header = loader.slice(0, end + 1)
+        .filter((line) => !/^\/\/ @(downloadURL|updateURL)\b/.test(line))
+        .map((line) => {
+            if (line.startsWith("// @version ")) {
+                return `// @version      ${pkg.version}`;
+            }
+            if (line.startsWith("// @name ")) {
+                return "// @name         BC+ - Bondage Club Plus";
+            }
+            if (line.startsWith("// @description ")) {
+                return "// @description  Bondage Club Plus (BC+) - self-contained userscript bundle";
+            }
+            return line;
+        })
+        .join("\n");
+    const bundle = readFileSync("dist/bcplus.js", "utf8");
+    // Same 2 s grace the loader gives BC to initialize before registering hooks
+    writeFileSync("dist/bcplus.user.js", `${header}\n\nsetTimeout(function () {\n${bundle}\n}, 2000);\n`);
+    console.log(`BC+ ${pkg.version} userscript bundle -> dist/bcplus.user.js`);
 }
